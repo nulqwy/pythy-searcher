@@ -13,14 +13,12 @@ FLAGS:
     --help, -h     Prints the help message
 
 OPTIONS
-    --output   Where to save the result (default to stdout)
     --upto     The upper limit for the hypothenuse
     --count    The upper limit for the count of truples
 
 "#;
 
 pub struct SearcherArgs {
-    pub output: Option<PathBuf>,
     pub upto: Option<u64>,
     pub limit: Option<usize>,
 }
@@ -34,7 +32,6 @@ pub fn parse_args() -> Result<SearcherArgs, pico_args::Error> {
     }
 
     Ok(SearcherArgs {
-        output: pargs.opt_value_from_str("--output")?,
         upto: pargs.opt_value_from_str("--upto")?,
         limit: pargs.opt_value_from_str("--limit")?,
     })
