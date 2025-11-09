@@ -1,10 +1,8 @@
-use std::path::PathBuf;
-
 const HELP: &str = r#"\
 A pythagorean triples searcher
 
-Output format: a, b, c
-Where a is short leg, b is long leg and c is hypthenuse.
+Output format: n, a, b, c
+Where n is index (starting with 1), a & b are legs and c is a hypotenuse.
 
 USAGE:
     pythy-searcher [FLAGS] [OPTIONS]
@@ -13,11 +11,12 @@ FLAGS:
     --help, -h     Prints the help message
 
 OPTIONS
-    --upto     The upper limit for the hypothenuse
-    --count    The upper limit for the count of truples
+    --upto     The upper limit for the hypotenuse
+    --limit    The upper limit for the count of triples
 
 "#;
 
+#[derive(Debug)]
 pub struct SearcherArgs {
     pub upto: Option<u64>,
     pub limit: Option<usize>,
